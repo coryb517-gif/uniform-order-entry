@@ -274,6 +274,14 @@ export default function App() {
   const [histFrom, setHistFrom] = useState("");
   const [histTo, setHistTo] = useState("");
 
+  // Mobile detection
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+
   // Admin state
   const [adminTab, setAdminTab] = useState("packages"); // packages | locations | costcenters | orders
   const [adminUnlocked, setAdminUnlocked] = useState(false);
@@ -426,7 +434,8 @@ export default function App() {
   return (
     <div style={styles.shell}>
       {/* NAV */}
-      <nav style={styles.nav}>
+      <nav style={{...styles.nav, ...(isMobile && {padding:"8px 14px"})}}>
+
         <div style={styles.brand}>
           <div style={styles.logoMark}>PW</div>
           <div>
@@ -444,7 +453,7 @@ export default function App() {
       <main style={styles.main}>
         {/* ── ORDER ENTRY ── */}
         {view === "entry" && (
-          <div style={styles.card}>
+          <div style={{...styles.card, ...(isMobile && {padding:"16px 14px 20px"})}}>
             <h2 style={styles.cardTitle}>New Uniform Order</h2>
 
             {/* Location */}
@@ -457,7 +466,8 @@ export default function App() {
             </div>
 
             {/* Employee */}
-            <div style={styles.row3}>
+            <div style={{...styles.row3, ...(isMobile && {gridTemplateColumns:"1fr"})}}>
+
               <div style={styles.field}>
                 <label style={styles.label}>First Name *</label>
                 <input style={styles.input} value={firstName} onChange={e=>setFirstName(e.target.value)} placeholder="First"/>
@@ -516,41 +526,45 @@ export default function App() {
 
         {/* ── REVIEW ── */}
         {view === "review" && pendingOrder && (
-          <div style={styles.card}>
+          <div style={{...styles.card, ...(isMobile && {padding:"16px 14px 20px"})}}>
             <h2 style={styles.cardTitle}>Review Order</h2>
             <p style={styles.reviewSub}>Please verify the details below before confirming.</p>
 
-            <table style={styles.table}>
-              <tbody>
-                <tr><td style={styles.th}>Location</td><td style={styles.td}>{pendingOrder.location}</td></tr>
-                <tr><td style={styles.th}>Employee</td><td style={styles.td}>{pendingOrder.firstName} {pendingOrder.lastName}{pendingOrder.nickname ? ` (${pendingOrder.nickname})` : ""}</td></tr>
-                <tr><td style={styles.th}>Cost Center</td><td style={styles.td}>{pendingOrder.costCenter}</td></tr>
-                <tr><td style={styles.th}>Package</td><td style={styles.td}>{pendingOrder.package}</td></tr>
-              </tbody>
-            </table>
+            <div style={{overflowX:"auto"}}>
+              <table style={styles.table}>
+                <tbody>
+                  <tr><td style={styles.th}>Location</td><td style={styles.td}>{pendingOrder.location}</td></tr>
+                  <tr><td style={styles.th}>Employee</td><td style={styles.td}>{pendingOrder.firstName} {pendingOrder.lastName}{pendingOrder.nickname ? ` (${pendingOrder.nickname})` : ""}</td></tr>
+                  <tr><td style={styles.th}>Cost Center</td><td style={styles.td}>{pendingOrder.costCenter}</td></tr>
+                  <tr><td style={styles.th}>Package</td><td style={styles.td}>{pendingOrder.package}</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3 style={{...styles.itemsTitle, marginTop:24}}>Items</h3>
-            <table style={styles.table}>
-              <thead>
-                <tr>
-                  <th style={styles.thCell}>Code</th><th style={styles.thCell}>Description</th>
-                  <th style={styles.thCell}>Qty</th><th style={styles.thCell}>Size</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pendingOrder.items.map(it => (
-                  <tr key={it.code}>
-                    <td style={styles.tdCell}>{it.code}</td><td style={styles.tdCell}>{it.desc}</td>
-                    <td style={{...styles.tdCell,textAlign:"center"}}>{it.qty}</td><td style={styles.tdCell}>{it.sizeDisplay}</td>
+            <div style={{overflowX:"auto"}}>
+              <table style={styles.table}>
+                <thead>
+                  <tr>
+                    <th style={styles.thCell}>Code</th><th style={styles.thCell}>Description</th>
+                    <th style={styles.thCell}>Qty</th><th style={styles.thCell}>Size</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {pendingOrder.items.map(it => (
+                    <tr key={it.code}>
+                      <td style={styles.tdCell}>{it.code}</td><td style={styles.tdCell}>{it.desc}</td>
+                      <td style={{...styles.tdCell,textAlign:"center"}}>{it.qty}</td><td style={styles.tdCell}>{it.sizeDisplay}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
             <div style={{ marginTop:16, fontWeight:600, fontSize:15, color: "#1e293b" }}>Does this order look correct?</div>
-            <div style={styles.reviewBtns}>
-              <button style={styles.primaryBtn} onClick={handleConfirm}>Yes — Submit Order</button>
-              <button style={styles.secondaryBtn} onClick={()=>setView("entry")}>No — Edit Order</button>
+            <div style={{...styles.reviewBtns, ...(isMobile && {flexDirection:"column"})}}>
+              <button style={{...styles.primaryBtn, ...(isMobile && {width:"100%"})}} onClick={handleConfirm}>Yes — Submit Order</button>
+              <button style={{...styles.secondaryBtn, ...(isMobile && {width:"100%"})}} onClick={()=>setView("entry")}>No — Edit Order</button>
             </div>
           </div>
         )}
@@ -568,7 +582,8 @@ export default function App() {
 
         {/* ── HISTORY ── */}
         {view === "history" && (
-          <div style={styles.card}>
+          <div style={{...styles.card, ...(isMobile && {padding:"16px 14px 20px"})}}>
+
             <h2 style={styles.cardTitle}>Order History</h2>
             <div style={styles.histFilters}>
               <div style={styles.field}>
@@ -594,12 +609,14 @@ export default function App() {
                 <div style={styles.histRow}><span style={styles.histLabel}>Location:</span> {o.location}</div>
                 <div style={styles.histRow}><span style={styles.histLabel}>Cost Center:</span> {o.costCenter}</div>
                 <div style={styles.histRow}><span style={styles.histLabel}>Package:</span> {o.package}</div>
-                <table style={{...styles.table, marginTop:8}}>
-                  <thead><tr><th style={styles.thCell}>Code</th><th style={styles.thCell}>Desc</th><th style={styles.thCell}>Qty</th><th style={styles.thCell}>Size</th></tr></thead>
-                  <tbody>{o.items.map(it=>(
-                    <tr key={it.code}><td style={styles.tdCell}>{it.code}</td><td style={styles.tdCell}>{it.desc}</td><td style={{...styles.tdCell,textAlign:"center"}}>{it.qty}</td><td style={styles.tdCell}>{it.sizeDisplay}</td></tr>
-                  ))}</tbody>
-                </table>
+                <div style={{overflowX:"auto"}}>
+                  <table style={{...styles.table, marginTop:8}}>
+                    <thead><tr><th style={styles.thCell}>Code</th><th style={styles.thCell}>Desc</th><th style={styles.thCell}>Qty</th><th style={styles.thCell}>Size</th></tr></thead>
+                    <tbody>{o.items.map(it=>(
+                      <tr key={it.code}><td style={styles.tdCell}>{it.code}</td><td style={styles.tdCell}>{it.desc}</td><td style={{...styles.tdCell,textAlign:"center"}}>{it.qty}</td><td style={styles.tdCell}>{it.sizeDisplay}</td></tr>
+                    ))}</tbody>
+                  </table>
+                </div>
               </div>
             ))}
             </div>
@@ -627,7 +644,8 @@ export default function App() {
         )}
 
         {view === "admin" && adminUnlocked && (
-          <div style={styles.card}>
+          <div style={{...styles.card, ...(isMobile && {padding:"16px 14px 20px"})}}>
+
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
               <h2 style={{...styles.cardTitle,margin:0}}>Admin Panel</h2>
               <button style={styles.dangerSmBtn} onClick={()=>{setAdminUnlocked(false);setAdminPwInput("");}}>🔒 Lock</button>
@@ -782,7 +800,7 @@ const C = {
 
 const styles = {
   shell: { fontFamily:"'Segoe UI','Helvetica Neue',Arial,sans-serif", background:C.bg, minHeight:"100vh", color:C.text },
-  nav: { background:C.navBg, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 24px", height:56, flexWrap:"wrap", gap:8 },
+  nav: { background:C.navBg, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 24px", minHeight:56, flexWrap:"wrap", gap:8 },
   brand: { display:"flex", alignItems:"center", gap:10 },
   logoMark: { width:34, height:34, borderRadius:8, background:"linear-gradient(135deg,#00894a,#004d2a)", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:14, color:"#fff", letterSpacing:1 },
   brandTitle: { color:"#f8fafc", fontWeight:700, fontSize:16, lineHeight:"1.1" },
