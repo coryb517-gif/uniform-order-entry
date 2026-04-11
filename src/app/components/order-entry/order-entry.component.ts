@@ -174,9 +174,9 @@ export class OrderEntryComponent implements OnInit {
       items: orderItems
     };
 
-    // Submit and navigate to review
-    const submitted = this.order.submitOrder(newOrder);
-    this.router.navigate(['/confirmed', submitted.orderId]);
+    // Stage order and navigate to review (not saved yet)
+    this.order.stageOrder(newOrder);
+    this.router.navigate(['/review']);
   }
 
   private validateSizes(item: any, sizes: any): boolean {

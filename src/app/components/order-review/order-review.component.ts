@@ -17,16 +17,13 @@ export class OrderReviewComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // In a real app, this would come from a route resolver
-    // For now, we'll show the last pending order if available
-    // This is a simplified approach - normally you'd use a dedicated state/service
+    this.order = this.orderService.pendingOrder;
   }
 
-  submit(): void {
-    if (this.order) {
-      // Submit is actually done in OrderEntryComponent
-      // This just confirms and navigates
-      this.router.navigate(['/entry']);
+  confirm(): void {
+    const submitted = this.orderService.confirmOrder();
+    if (submitted) {
+      this.router.navigate(['/confirmed', submitted.orderId]);
     }
   }
 

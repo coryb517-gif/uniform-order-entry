@@ -10,6 +10,7 @@ export class OrderService {
   private orders: Order[] = [];
   private orderCounter: number = 1;
   private ordersSubj = new BehaviorSubject<Order[]>([]);
+  public pendingOrder: Order | null = null;
 
   public orders$: Observable<Order[]> = this.ordersSubj.asObservable();
 
@@ -30,15 +31,21 @@ export class OrderService {
     return `PW-${yy}${mm}-${String(counter).padStart(4, '0')}`;
   }
 
-  submitOrder(order: Order): Order {
+  stageOrder(order: Order): void {
+    this.pendingOrder = order;
+  }
+
+  confirmOrder(): Order | null {
+    if (!this.pendingOrder) return null;
     const id = this.generateOrderId(this.orderCounter);
     const saved: Order = {
-      ...order,
+      ...this.pendingOrder,
       orderId: id,
       csrOrderedDate: ''
     };
     this.orders.unshift(saved);
     this.orderCounter++;
+    this.pendingOrder = null;
     this.saveData();
     return saved;
   }
