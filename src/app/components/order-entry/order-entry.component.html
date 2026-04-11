@@ -1,0 +1,115 @@
+<div class="card">
+  <h2 class="card-title">New Uniform Order</h2>
+
+  <div class="field">
+    <label>Location *</label>
+    <select formControlName="location" class="select">
+      <option value="">— Select Location —</option>
+      <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+    </select>
+  </div>
+
+  <div class="row-3" [formGroup]="form.get('itemSizes') as itemSizesForm">
+    <div class="field">
+      <label>First Name *</label>
+      <input type="text" formControlName="firstName" class="input" placeholder="First"/>
+    </div>
+    <div class="field">
+      <label>Last Name *</label>
+      <input type="text" formControlName="lastName" class="input" placeholder="Last"/>
+    </div>
+    <div class="field">
+      <label>Nickname</label>
+      <input type="text" formControlName="nickname" class="input" placeholder="Optional"/>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Cost Center *</label>
+    <select formControlName="costCenter" class="select" [disabled]="!form.get('location')?.value">
+      <option value="">{{ form.get('location')?.value ? '— Select Cost Center —' : '— Select a location first —' }}</option>
+      <option *ngFor="let cc of costCenters" [value]="cc">{{ cc }}</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Uniform Package *</label>
+    <select formControlName="selectedPackage" class="select">
+      <option value="">— Select Package —</option>
+      <option *ngFor="let pkg of packages" [value]="pkg.name">{{ pkg.name }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="currentPackage" class="items-wrap">
+    <h3 class="items-title">Sizing — {{ currentPackage.name }}</h3>
+    <div class="items-grid">
+      <div *ngFor="let item of currentPackage.items" class="item-card" [formGroup]="(form.get('itemSizes') as FormGroup).get(item.code) as any">
+        <div class="item-header">
+          <span class="item-code">{{ item.code }}</span>
+          <span class="item-qty">Qty: {{ item.qty }}</span>
+        </div>
+        <div class="item-desc">{{ item.desc }}</div>
+
+        <div class="size-input">
+          <ng-container [ngSwitch]="item.sizeType">
+            <ng-container *ngSwitchCase="'pant'">
+              <label class="size-label">Waist</label>
+              <select formControlName="waist" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let w of pantWaists" [value]="w">{{ w }}</option>
+              </select>
+              <label class="size-label">Inseam</label>
+              <select formControlName="inseam" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let i of pantInseams" [value]="i">{{ i }}</option>
+              </select>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'shirt'">
+              <label class="size-label">Size</label>
+              <select formControlName="size" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let s of shirtSizes" [value]="s">{{ s }}</option>
+              </select>
+              <label class="size-label">Length</label>
+              <select formControlName="length" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let l of lengths" [value]="l">{{ l }}</option>
+              </select>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'jacket'">
+              <label class="size-label">Size</label>
+              <select formControlName="size" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let s of shirtSizes" [value]="s">{{ s }}</option>
+              </select>
+              <label class="size-label">Length</label>
+              <select formControlName="length" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let l of lengths" [value]="l">{{ l }}</option>
+              </select>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'coverall'">
+              <label class="size-label">Size</label>
+              <select formControlName="size" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let s of coverallSizes" [value]="s">{{ s }}</option>
+              </select>
+              <label class="size-label">Length</label>
+              <select formControlName="length" class="size-select">
+                <option value="">Select</option>
+                <option *ngFor="let l of lengths" [value]="l">{{ l }}</option>
+              </select>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="formError" class="error">{{ formError }}</div>
+
+  <button (click)="submit()" class="primary-btn">Review Order</button>
+</div>

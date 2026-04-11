@@ -1,7 +1,169 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormArray, Validators, AbstractControl } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ConfigService } from '../../services/config.service';
+import { OrderService } from '../../services/order.service';
+import { Order, OrderItem } from '../../models/order.model';
+import { PANT_WAISTS, PANT_INSEAMS, SHIRT_SIZES, LENGTHS, COVERALL_SIZES } from '../../models/constants';
 
 @Component({
   selector: 'app-order-entry',
-  template: '<p>Order Entry Component</p>'
+  templateUrl: './order-entry.component.html',
+  styleUrls: ['./order-entry.component.scss']
 })
-export class OrderEntryComponent {}
+export class OrderEntryComponent implements OnInit {
+  form!: FormGroup;
+  locations: string[] = [];
+  costCenters: string[] = [];
+  packages: any[] = [];
+  currentPackage: any = null;
+  formError = '';
+
+  // Size options
+  pantWaists = PANT_WAISTS;
+  pantInseams = PANT_INSEAMS;
+  shirtSizes = SHIRT_SIZES;
+  lengths = LENGTHS;
+  coverallSizes = COVERALL_SIZES;
+
+  constructor(
+    private fb: FormBuilder,
+    private config: ConfigService,
+    private order: OrderService,
+    private router: Router
+  ) {
+    this.form = this.fb.group({
+      location: ['', Validators.required],
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      nickname: [''],
+      costCenter: ['', Validators.required],
+      selectedPackage: ['', Validators.required],
+      itemSizes: this.fb.group({})
+    });
+  }
+
+  ngOnInit(): void {
+    this.config.locations$.subscribe(locs => this.locations = locs);
+    this.config.costCenters$.subscribe(() => this.updateCostCenters());
+    this.config.packages$.subscribe(pkgs => this.packages = pkgs);
+
+    // Watch location changes
+    this.form.get('location')?.valueChanges.subscribe(location => {
+      this.form.get('costCenter')?.reset();
+      this.updateCostCenters();
+    });
+
+    // Watch package changes
+    this.form.get('selectedPackage')?.valueChanges.subscribe(pkgName => {
+      this.currentPackage = this.config.getPackageByName(pkgName);
+      this.updateSizeControls();
+    });
+  }
+
+  private updateCostCenters(): void {
+    const location = this.form.get('location')?.value;
+    this.costCenters = location ? this.config.getCostCentersForLocation(location) : [];
+  }
+
+  private updateSizeControls(): void {
+    const sizesFormGroup = this.form.get('itemSizes') as FormGroup;
+    sizesFormGroup.reset();
+
+    if (!this.currentPackage) {
+      return;
+    }
+
+    for (const item of this.currentPackage.items) {
+      sizesFormGroup.addControl(item.code, this.fb.group({
+        waist: [''],
+        inseam: [''],
+        size: [''],
+        length: ['']
+      }));
+    }
+  }
+
+  submit(): void {
+    this.formError = '';
+
+    if (!this.form.get('location')?.value) {
+      this.formError = 'Select a location.';
+      return;
+    }
+
+    if (!this.form.get('firstName')?.value?.trim() || !this.form.get('lastName')?.value?.trim()) {
+      this.formError = 'First and last name are required.';
+      return;
+    }
+
+    if (!this.form.get('costCenter')?.value) {
+      this.formError = 'Select a cost center.';
+      return;
+    }
+
+    if (!this.form.get('selectedPackage')?.value || !this.currentPackage) {
+      this.formError = 'Select a uniform package.';
+      return;
+    }
+
+    // Validate all item sizes
+    const itemSizesGroup = this.form.get('itemSizes') as FormGroup;
+    for (const item of this.currentPackage.items) {
+      const sizes = itemSizesGroup.get(item.code)?.value;
+      if (!this.validateSizes(item, sizes)) {
+        this.formError = `Complete sizing for ${item.desc} (${item.code}).`;
+        return;
+      }
+    }
+
+    // Build order
+    const orderItems: OrderItem[] = this.currentPackage.items.map((item: any) => ({
+      ...item,
+      sizes: itemSizesGroup.get(item.code)?.value,
+      sizeDisplay: this.formatSize(item, itemSizesGroup.get(item.code)?.value)
+    }));
+
+    const newOrder: Order = {
+      date: new Date().toISOString(),
+      location: this.form.get('location')!.value,
+      firstName: this.form.get('firstName')!.value.trim(),
+      lastName: this.form.get('lastName')!.value.trim(),
+      nickname: this.form.get('nickname')!.value.trim(),
+      costCenter: this.form.get('costCenter')!.value,
+      package: this.form.get('selectedPackage')!.value,
+      items: orderItems
+    };
+
+    // Submit and navigate to review
+    const submitted = this.order.submitOrder(newOrder);
+    this.router.navigate(['/confirmed', submitted.orderId]);
+  }
+
+  private validateSizes(item: any, sizes: any): boolean {
+    if (item.sizeType === 'pant') {
+      return sizes?.waist && sizes?.inseam;
+    }
+    return sizes?.size && sizes?.length;
+  }
+
+  private formatSize(item: any, sizes: any): string {
+    if (item.sizeType === 'pant') {
+      return `${sizes?.waist || '—'} x ${sizes?.inseam || '—'}`;
+    }
+    if (item.sizeType === 'shirt' || item.sizeType === 'jacket' || item.sizeType === 'coverall') {
+      return `${sizes?.size || '—'} / ${sizes?.length || '—'}`;
+    }
+    return '—';
+  }
+
+  getSizeOptions(sizeType: string): string[] {
+    switch (sizeType) {
+      case 'pant': return this.pantWaists;
+      case 'shirt':
+      case 'jacket': return this.shirtSizes;
+      case 'coverall': return this.coverallSizes;
+      default: return [];
+    }
+  }
+}
