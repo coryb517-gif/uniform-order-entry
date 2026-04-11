@@ -1,0 +1,59 @@
+<div class="card" *ngIf="order">
+  <h2 class="card-title">Review Order</h2>
+  <p class="review-sub">Please verify the details below before confirming.</p>
+
+  <div class="table-wrap">
+    <table class="review-table">
+      <tbody>
+        <tr>
+          <td class="th">Location</td>
+          <td>{{ order.location }}</td>
+        </tr>
+        <tr>
+          <td class="th">Employee</td>
+          <td>{{ order.firstName }} {{ order.lastName }}{{ order.nickname ? ' (' + order.nickname + ')' : '' }}</td>
+        </tr>
+        <tr>
+          <td class="th">Cost Center</td>
+          <td>{{ order.costCenter }}</td>
+        </tr>
+        <tr>
+          <td class="th">Package</td>
+          <td>{{ order.package }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="items-title">Items</h3>
+  <div class="table-wrap">
+    <table class="review-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of order.items">
+          <td>{{ item.code }}</td>
+          <td>{{ item.desc }}</td>
+          <td class="center">{{ item.qty }}</td>
+          <td>{{ item.sizeDisplay }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="review-question">Does this order look correct?</div>
+  <div class="review-btns">
+    <button (click)="submit()" class="primary-btn">Yes — Submit Order</button>
+    <button (click)="editOrder()" class="secondary-btn">No — Edit Order</button>
+  </div>
+</div>
+
+<div class="card" *ngIf="!order">
+  <p class="no-order">No order to review. <a routerLink="/entry">Start a new order</a></p>
+</div>

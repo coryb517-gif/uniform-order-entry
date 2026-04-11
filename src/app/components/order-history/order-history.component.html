@@ -1,0 +1,66 @@
+<div class="card">
+  <h2 class="card-title">Order History</h2>
+
+  <div class="hist-filters">
+    <div class="field" [formGroup]="filterForm">
+      <label>From</label>
+      <input type="date" formControlName="from" class="input"/>
+    </div>
+    <div class="field" [formGroup]="filterForm">
+      <label>To</label>
+      <input type="date" formControlName="to" class="input"/>
+    </div>
+    <button (click)="clearFilters()" class="secondary-btn">Clear</button>
+    <button (click)="exportOrders()" class="primary-btn">⬇ Export .xlsx</button>
+  </div>
+
+  <div *ngIf="filteredOrders.length === 0" class="no-data">
+    No orders found.
+  </div>
+
+  <div class="hist-scroll" *ngIf="filteredOrders.length > 0">
+    <div *ngFor="let order of filteredOrders" class="hist-card">
+      <div class="hist-top">
+        <span class="hist-id">{{ order.orderId }}</span>
+        <span class="hist-date">{{ order.date | date:'short' }}</span>
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Employee:</span>
+        {{ order.firstName }} {{ order.lastName }}{{ order.nickname ? ' (' + order.nickname + ')' : '' }}
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Location:</span>
+        {{ order.location }}
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Cost Center:</span>
+        {{ order.costCenter }}
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Package:</span>
+        {{ order.package }}
+      </div>
+
+      <div class="table-wrap">
+        <table class="hist-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of order.items">
+              <td>{{ item.code }}</td>
+              <td>{{ item.desc }}</td>
+              <td class="center">{{ item.qty }}</td>
+              <td>{{ item.sizeDisplay }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

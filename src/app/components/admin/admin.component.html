@@ -1,0 +1,150 @@
+<!-- Password Lock Screen -->
+<div class="card" *ngIf="!adminUnlocked" style="text-align: center; max-width: 360px; margin: 60px auto;">
+  <div style="font-size: 28px; margin-bottom: 8px;">🔒</div>
+  <h2 class="card-title" style="font-size: 18px;">Admin Access</h2>
+  <p class="password-subtitle">Enter the admin password to continue.</p>
+  <input
+    type="password"
+    [formControl]="passwordForm.get('password')"
+    (keyup.enter)="checkPassword()"
+    class="password-input"
+    placeholder="••••"
+    autofocus
+  />
+  <div *ngIf="passwordError" class="error">Incorrect password.</div>
+  <button (click)="checkPassword()" class="primary-btn" style="width: 100%; margin-top: 16px;">Unlock</button>
+</div>
+
+<!-- Admin Panel -->
+<div class="card" *ngIf="adminUnlocked">
+  <div class="admin-header">
+    <h2 class="card-title" style="margin: 0;">Admin Panel</h2>
+    <button (click)="lockAdmin()" class="lock-btn">🔒 Lock</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button
+      *ngFor="let tab of ['packages', 'locations', 'costcenters', 'orders']"
+      (click)="adminTab = tab"
+      [class.active]="adminTab === tab"
+      class="tab-btn">
+      {{ {packages: 'Packages', locations: 'Locations', costcenters: 'Cost Centers', orders: 'Orders'}[tab] }}
+    </button>
+  </div>
+
+  <!-- PACKAGES TAB -->
+  <div *ngIf="adminTab === 'packages'" class="tab-content">
+    <div *ngIf="!editPackage">
+      <button (click)="addPackage()" class="primary-btn" style="margin-bottom: 12px;">+ Add Package</button>
+      <div *ngFor="let pkg of packages; let i = index" class="admin-list-item">
+        <div>
+          <strong>{{ pkg.name }}</strong>
+          <span class="item-count">{{ pkg.items.length }} items</span>
+        </div>
+        <button (click)="editPackageIdx = i; editPackage = pkg" class="link-btn">Edit</button>
+        <button (click)="removePackage(i)" class="danger-btn">Remove</button>
+      </div>
+    </div>
+    <div *ngIf="editPackage" class="edit-section">
+      <h3>{{ editPackageIdx === null ? 'Add Package' : 'Edit Package' }}</h3>
+      <div class="field">
+        <label>Package Name</label>
+        <input type="text" [(ngModel)]="editPackage.name" class="input"/>
+      </div>
+      <h4>Items</h4>
+      <div class="edit-actions">
+        <button (click)="savePackage()" class="primary-btn">Save Package</button>
+        <button (click)="editPackage = null; editPackageIdx = null" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATIONS TAB -->
+  <div *ngIf="adminTab === 'locations'" class="tab-content">
+    <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+      <input
+        type="text"
+        [formControl]="newLocationForm.get('locationName')"
+        class="input"
+        placeholder="New location name"
+        style="flex: 1; min-width: 200px;"
+      />
+      <button (click)="addLocation()" class="primary-btn">Add</button>
+    </div>
+    <div *ngFor="let loc of locations" class="admin-list-item">
+      <span style="flex: 1;">{{ loc }}</span>
+      <span class="cost-center-count">{{ (costCenters[loc] || []).length }} cost centers</span>
+      <button (click)="removeLocation(loc)" class="danger-btn">Remove</button>
+    </div>
+  </div>
+
+  <!-- COST CENTERS TAB -->
+  <div *ngIf="adminTab === 'costcenters'" class="tab-content">
+    <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+      <select [formControl]="ccForm.get('location')" class="select" style="flex: 1; min-width: 160px;">
+        <option value="">— Select Location —</option>
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+      <input
+        type="text"
+        [formControl]="ccForm.get('costCenterName')"
+        class="input"
+        placeholder="New cost center"
+        style="flex: 2; min-width: 200px;"
+      />
+      <button (click)="addCostCenter()" class="primary-btn">Add</button>
+    </div>
+
+    <div *ngFor="let loc of locations">
+      <div *ngIf="(costCenters[loc] || []).length > 0">
+        <div class="location-header">{{ loc }}</div>
+        <div *ngFor="let cc of (costCenters[loc] || [])" class="admin-list-item" style="padding-left: 16px;">
+          <span style="flex: 1; font-size: 13px;">{{ cc }}</span>
+          <button (click)="removeCostCenter(loc, cc)" class="danger-btn">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS TAB -->
+  <div *ngIf="adminTab === 'orders'" class="tab-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+      <p style="font-size: 13px; color: #64748b; margin: 0;">CSR: Enter the date garments were ordered. You may also delete erroneous orders.</p>
+      <button (click)="exportAllOrders()" class="primary-btn">⬇ Export .xlsx</button>
+    </div>
+
+    <div *ngIf="orders.length === 0" style="text-align: center; color: #94a3b8; padding: 32px;">
+      No orders yet.
+    </div>
+
+    <div *ngFor="let ord of orders" class="hist-card">
+      <div class="hist-top">
+        <span class="hist-id">{{ ord.orderId }}</span>
+        <span class="hist-date">{{ ord.date | date:'short' }}</span>
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Employee:</span>
+        {{ ord.firstName }} {{ ord.lastName }}
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Location:</span>
+        {{ ord.location }}
+      </div>
+      <div class="hist-row">
+        <span class="hist-label">Package:</span>
+        {{ ord.package }}
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap;">
+        <label style="font-size: 13px; font-weight: 600; color: #334155;">CSR Ordered Date:</label>
+        <input
+          type="date"
+          [value]="ord.csrOrderedDate || ''"
+          (change)="updateCsrDate(ord.orderId, $event)"
+          class="input"
+          style="width: 160px; padding: 6px 10px; font-size: 13px;"
+        />
+        <button (click)="deleteOrder(ord.orderId)" class="danger-btn">Delete Order</button>
+      </div>
+    </div>
+  </div>
+</div>

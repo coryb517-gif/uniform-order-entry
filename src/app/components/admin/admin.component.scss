@@ -1,0 +1,272 @@
+$card: #ffffff;
+$border: #e2e8f0;
+$primary: #006838;
+$text: #1e293b;
+$text-muted: #64748b;
+$danger: #dc2626;
+
+.card {
+  background: $card;
+  border-radius: 12px;
+  border: 1px solid $border;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.card-title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: $text;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.lock-btn {
+  background: #fef2f2;
+  color: $danger;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-subtitle {
+  color: $text-muted;
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 16px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  font-size: 18px;
+  letter-spacing: 6px;
+  text-align: center;
+  color: $text;
+  box-sizing: border-box;
+}
+
+.error {
+  background: #fef2f2;
+  color: $danger;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.primary-btn {
+  background: $primary;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #007a42;
+  }
+}
+
+.secondary-btn {
+  background: #fff;
+  color: $text;
+  border: 1px solid $border;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: #f9fafb;
+  }
+}
+
+.link-btn {
+  background: transparent;
+  color: $primary;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.danger-btn {
+  background: #fef2f2;
+  color: $danger;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid $border;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: $text-muted;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+
+  &.active {
+    background: $primary;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+.tab-content {
+  min-height: 200px;
+}
+
+.admin-list-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid $border;
+  gap: 8px;
+}
+
+.item-count,
+.cost-center-count {
+  color: $text-muted;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.location-header {
+  font-weight: 700;
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 4px;
+  margin-top: 12px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-muted;
+  margin-bottom: 4px;
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  font-size: 14px;
+  color: $text;
+  box-sizing: border-box;
+}
+
+.edit-section {
+  background: #f8fafc;
+  border: 1px solid $border;
+  border-radius: 10px;
+  padding: 16px;
+
+  h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  h4 {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    color: #64748b;
+  }
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hist-card {
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #fafbfc;
+}
+
+.hist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.hist-id {
+  font-weight: 700;
+  font-size: 14px;
+  color: $primary;
+}
+
+.hist-date {
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.hist-row {
+  font-size: 13px;
+  color: $text;
+  margin-bottom: 2px;
+}
+
+.hist-label {
+  font-weight: 600;
+  color: $text-muted;
+  margin-right: 4px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px 14px 20px;
+  }
+
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+  }
+}
