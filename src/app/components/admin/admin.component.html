@@ -5,7 +5,7 @@
   <p class="password-subtitle">Enter the admin password to continue.</p>
   <input
     type="password"
-    [formControl]="passwordForm.get('password')"
+    [formControl]="passwordControl"
     (keyup.enter)="checkPassword()"
     class="password-input"
     placeholder="••••"
@@ -64,7 +64,7 @@
     <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
       <input
         type="text"
-        [formControl]="newLocationForm.get('locationName')"
+        [formControl]="locationNameControl"
         class="input"
         placeholder="New location name"
         style="flex: 1; min-width: 200px;"
@@ -81,13 +81,13 @@
   <!-- COST CENTERS TAB -->
   <div *ngIf="adminTab === 'costcenters'" class="tab-content">
     <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
-      <select [formControl]="ccForm.get('location')" class="select" style="flex: 1; min-width: 160px;">
+      <select [formControl]="locationControl" class="select" style="flex: 1; min-width: 160px;">
         <option value="">— Select Location —</option>
         <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
       </select>
       <input
         type="text"
-        [formControl]="ccForm.get('costCenterName')"
+        [formControl]="costCenterNameControl"
         class="input"
         placeholder="New cost center"
         style="flex: 2; min-width: 200px;"

@@ -9,7 +9,7 @@
     </select>
   </div>
 
-  <div class="row-3" [formGroup]="form.get('itemSizes') as itemSizesForm">
+  <div class="row-3" [formGroup]="form">
     <div class="field">
       <label>First Name *</label>
       <input type="text" formControlName="firstName" class="input" placeholder="First"/>
@@ -43,7 +43,7 @@
   <div *ngIf="currentPackage" class="items-wrap">
     <h3 class="items-title">Sizing — {{ currentPackage.name }}</h3>
     <div class="items-grid">
-      <div *ngFor="let item of currentPackage.items" class="item-card" [formGroup]="(form.get('itemSizes') as FormGroup).get(item.code) as any">
+      <div *ngFor="let item of currentPackage.items" class="item-card" [formGroup]="getItemSizeFormGroup(item.code)">
         <div class="item-header">
           <span class="item-code">{{ item.code }}</span>
           <span class="item-qty">Qty: {{ item.qty }}</span>

@@ -166,4 +166,9 @@ export class OrderEntryComponent implements OnInit {
       default: return [];
     }
   }
+
+  getItemSizeFormGroup(itemCode: string): FormGroup {
+    const itemSizesGroup = this.form.get('itemSizes') as FormGroup;
+    return itemSizesGroup.get(itemCode) as FormGroup;
+  }
 }

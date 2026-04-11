@@ -126,7 +126,8 @@ export class AdminComponent implements OnInit {
   }
 
   // Orders
-  updateCsrDate(orderId: string, date: string): void {
+  updateCsrDate(orderId: string, event: any): void {
+    const date = event && event.target ? event.target.value : event;
     this.order.updateCsrDate(orderId, date);
   }
 
@@ -136,5 +137,22 @@ export class AdminComponent implements OnInit {
 
   exportAllOrders(): void {
     this.exportService.exportToXlsx(this.orders, 'PW_All_Orders');
+  }
+
+  // Template getter methods
+  get passwordControl() {
+    return this.passwordForm.get('password') as any;
+  }
+
+  get locationNameControl() {
+    return this.newLocationForm.get('locationName') as any;
+  }
+
+  get locationControl() {
+    return this.ccForm.get('location') as any;
+  }
+
+  get costCenterNameControl() {
+    return this.ccForm.get('costCenterName') as any;
   }
 }
