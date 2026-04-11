@@ -41,7 +41,7 @@ export class OrderEntryComponent implements OnInit {
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       nickname: [''],
-      costCenter: ['', Validators.required],
+      costCenter: [{ value: '', disabled: true }, Validators.required],
       selectedPackage: ['', Validators.required],
       itemSizes: this.fb.group({})
     });
@@ -70,6 +70,11 @@ export class OrderEntryComponent implements OnInit {
       console.log('Location changed to:', location);
       this.form.get('costCenter')?.reset();
       this.updateCostCenters();
+      if (location) {
+        this.form.get('costCenter')?.enable();
+      } else {
+        this.form.get('costCenter')?.disable();
+      }
     });
 
     // Watch package changes - CRITICAL: must show garment sizing
@@ -98,23 +103,24 @@ export class OrderEntryComponent implements OnInit {
 
   private updateSizeControls(): void {
     console.log('updateSizeControls() called, currentPackage:', this.currentPackage);
-    const sizesFormGroup = this.form.get('itemSizes') as FormGroup;
-    sizesFormGroup.reset();
 
     if (!this.currentPackage) {
       console.log('No currentPackage, skipping size controls');
+      this.form.setControl('itemSizes', this.fb.group({}));
       return;
     }
 
     console.log('Adding size controls for items:', this.currentPackage.items);
+    const controls: { [key: string]: any } = {};
     for (const item of this.currentPackage.items) {
-      sizesFormGroup.addControl(item.code, this.fb.group({
+      controls[item.code] = this.fb.group({
         waist: [''],
         inseam: [''],
         size: [''],
         length: ['']
-      }));
+      });
     }
+    this.form.setControl('itemSizes', this.fb.group(controls));
   }
 
   submit(): void {
@@ -130,7 +136,7 @@ export class OrderEntryComponent implements OnInit {
       return;
     }
 
-    if (!this.form.get('costCenter')?.value) {
+    if (!this.form.getRawValue().costCenter) {
       this.formError = 'Select a cost center.';
       return;
     }
@@ -163,7 +169,7 @@ export class OrderEntryComponent implements OnInit {
       firstName: this.form.get('firstName')!.value.trim(),
       lastName: this.form.get('lastName')!.value.trim(),
       nickname: this.form.get('nickname')!.value.trim(),
-      costCenter: this.form.get('costCenter')!.value,
+      costCenter: this.form.getRawValue().costCenter,
       package: this.form.get('selectedPackage')!.value,
       items: orderItems
     };
