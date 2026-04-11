@@ -65,35 +65,48 @@ export class OrderEntryComponent implements OnInit {
       this.packages = pkgs;
     });
 
-    // Watch location changes
+    // Watch location changes - CRITICAL: must trigger updateCostCenters
     this.form.get('location')?.valueChanges.subscribe(location => {
       console.log('Location changed to:', location);
       this.form.get('costCenter')?.reset();
       this.updateCostCenters();
     });
 
-    // Watch package changes
+    // Watch package changes - CRITICAL: must show garment sizing
     this.form.get('selectedPackage')?.valueChanges.subscribe(pkgName => {
       console.log('Package changed to:', pkgName);
-      this.currentPackage = this.config.getPackageByName(pkgName);
-      console.log('Current package:', this.currentPackage);
-      this.updateSizeControls();
+      if (pkgName) {
+        this.currentPackage = this.config.getPackageByName(pkgName);
+        console.log('Current package set to:', this.currentPackage);
+        this.updateSizeControls();
+      } else {
+        this.currentPackage = null;
+      }
     });
   }
 
   private updateCostCenters(): void {
     const location = this.form.get('location')?.value;
-    this.costCenters = location ? this.config.getCostCentersForLocation(location) : [];
+    console.log('updateCostCenters() called with location:', location);
+    if (location) {
+      this.costCenters = this.config.getCostCentersForLocation(location);
+      console.log('Cost centers for', location, ':', this.costCenters);
+    } else {
+      this.costCenters = [];
+    }
   }
 
   private updateSizeControls(): void {
+    console.log('updateSizeControls() called, currentPackage:', this.currentPackage);
     const sizesFormGroup = this.form.get('itemSizes') as FormGroup;
     sizesFormGroup.reset();
 
     if (!this.currentPackage) {
+      console.log('No currentPackage, skipping size controls');
       return;
     }
 
+    console.log('Adding size controls for items:', this.currentPackage.items);
     for (const item of this.currentPackage.items) {
       sizesFormGroup.addControl(item.code, this.fb.group({
         waist: [''],

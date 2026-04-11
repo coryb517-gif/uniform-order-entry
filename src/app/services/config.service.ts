@@ -115,7 +115,9 @@ export class ConfigService {
   }
 
   getCostCentersForLocation(location: string): string[] {
-    return this.config.costCenters[location] || [];
+    const cc = this.config.costCenters[location] || [];
+    console.log('getCostCentersForLocation(' + location + '):', cc);
+    return cc;
   }
 
   getPackages(): Package[] {
@@ -123,6 +125,8 @@ export class ConfigService {
   }
 
   getPackageByName(name: string): Package | undefined {
-    return this.config.packages.find(p => p.name === name);
+    const pkg = this.config.packages.find(p => p.name === name);
+    console.log('getPackageByName(' + name + '):', pkg);
+    return pkg;
   }
 }
