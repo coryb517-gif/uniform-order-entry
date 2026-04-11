@@ -25,19 +25,25 @@ export class ConfigService {
     const saved = this.storage.getConfig();
     if (saved && saved.locations && saved.costCenters && saved.packages) {
       this.config = saved;
+      console.log('Loaded config from storage:', this.config);
     } else {
       this.config = {
         locations: DEFAULT_LOCATIONS,
         costCenters: DEFAULT_COST_CENTERS,
         packages: DEFAULT_PACKAGES
       };
+      console.log('No saved config, using defaults:', this.config);
       this.saveConfig();
     }
     this.updateSubjects();
-    console.log('ConfigService loaded:', this.config);
   }
 
   private updateSubjects(): void {
+    console.log('Updating subjects with:', {
+      locations: this.config.locations?.length,
+      costCenters: Object.keys(this.config.costCenters).length,
+      packages: this.config.packages?.length
+    });
     this.locationsSubj.next(this.config.locations);
     this.costCentersSubj.next(this.config.costCenters);
     this.packagesSubj.next(this.config.packages);
