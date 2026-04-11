@@ -30,15 +30,7 @@ $nav-text: #cbd5e1;
 .logo-mark {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #00894a, #004d2a);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
-  color: #fff;
-  letter-spacing: 1px;
+  object-fit: contain;
 }
 
 .brand-title {
