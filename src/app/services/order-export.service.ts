@@ -9,6 +9,12 @@ export class OrderExportService {
 
   constructor() { }
 
+  private sanitize(value: string): string {
+    if (!value) return '';
+    // Prevent formula injection: prefix with ' if value starts with =, +, -, @, tab, or carriage return
+    return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  }
+
   exportToXlsx(orders: Order[], filename: string = 'Priority_Waste_Orders'): void {
     const rows: any[] = [];
 
@@ -17,12 +23,12 @@ export class OrderExportService {
         rows.push({
           'Order ID': order.orderId,
           'Order Date': new Date(order.date).toLocaleDateString(),
-          'Location': order.location,
-          'First Name': order.firstName,
-          'Last Name': order.lastName,
-          'Name Emblem': order.nickname || '',
-          'Cost Center': order.costCenter,
-          'Package': order.package,
+          'Location': this.sanitize(order.location),
+          'First Name': this.sanitize(order.firstName),
+          'Last Name': this.sanitize(order.lastName),
+          'Name Emblem': this.sanitize(order.nickname || ''),
+          'Cost Center': this.sanitize(order.costCenter),
+          'Package': this.sanitize(order.package),
           'Item Code': item.code,
           'Item Description': item.desc,
           'Qty': item.qty,
