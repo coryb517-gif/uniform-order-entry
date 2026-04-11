@@ -20,7 +20,7 @@ export class OrderExportService {
           'Location': order.location,
           'First Name': order.firstName,
           'Last Name': order.lastName,
-          'Nickname': order.nickname || '',
+          'Name Emblem': order.nickname || '',
           'Cost Center': order.costCenter,
           'Package': order.package,
           'Item Code': item.code,
