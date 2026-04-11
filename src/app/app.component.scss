@@ -1,0 +1,103 @@
+// Color scheme
+$bg: #f1f5f9;
+$card: #ffffff;
+$border: #e2e8f0;
+$primary: #006838;
+$primary-hover: #007a42;
+$text: #1e293b;
+$text-muted: #64748b;
+$nav-bg: #006838;
+$nav-text: #cbd5e1;
+
+// Nav Styles
+.navbar {
+  background: $nav-bg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  min-height: 56px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #00894a, #004d2a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.brand-title {
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: $nav-text;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+// Main content
+.main-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  background: $bg;
+  min-height: calc(100vh - 56px);
+}
+
+// Responsive
+@media (max-width: 640px) {
+  .navbar {
+    padding: 8px 14px;
+  }
+
+  .main-content {
+    padding: 16px 8px 64px;
+  }
+}

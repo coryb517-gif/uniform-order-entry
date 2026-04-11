@@ -1,7 +1,19 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { OrderEntryComponent } from './components/order-entry/order-entry.component';
+import { OrderReviewComponent } from './components/order-review/order-review.component';
+import { OrderConfirmedComponent } from './components/order-confirmed/order-confirmed.component';
+import { OrderHistoryComponent } from './components/order-history/order-history.component';
+import { AdminComponent } from './components/admin/admin.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: 'entry', component: OrderEntryComponent },
+  { path: 'review', component: OrderReviewComponent },
+  { path: 'confirmed/:id', component: OrderConfirmedComponent },
+  { path: 'history', component: OrderHistoryComponent },
+  { path: 'admin', component: AdminComponent },
+  { path: '', redirectTo: 'entry', pathMatch: 'full' }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
