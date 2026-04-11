@@ -19,6 +19,10 @@ export class OrderEntryComponent implements OnInit {
   currentPackage: any = null;
   formError = '';
 
+  // Observables for template
+  locations$ = this.config.locations$;
+  packages$ = this.config.packages$;
+
   // Size options
   pantWaists = PANT_WAISTS;
   pantInseams = PANT_INSEAMS;

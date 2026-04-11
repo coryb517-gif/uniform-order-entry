@@ -5,7 +5,7 @@
     <label>Location *</label>
     <select formControlName="location" class="select">
       <option value="">— Select Location —</option>
-      <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      <option *ngFor="let loc of locations$ | async" [value]="loc">{{ loc }}</option>
     </select>
   </div>
 
@@ -36,7 +36,7 @@
     <label>Uniform Package *</label>
     <select formControlName="selectedPackage" class="select">
       <option value="">— Select Package —</option>
-      <option *ngFor="let pkg of packages" [value]="pkg.name">{{ pkg.name }}</option>
+      <option *ngFor="let pkg of packages$ | async" [value]="pkg.name">{{ pkg.name }}</option>
     </select>
   </div>
 
