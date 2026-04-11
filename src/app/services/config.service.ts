@@ -34,6 +34,7 @@ export class ConfigService {
       this.saveConfig();
     }
     this.updateSubjects();
+    console.log('ConfigService loaded:', this.config);
   }
 
   private updateSubjects(): void {

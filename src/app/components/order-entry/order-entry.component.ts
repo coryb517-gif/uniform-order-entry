@@ -44,9 +44,15 @@ export class OrderEntryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.config.locations$.subscribe(locs => this.locations = locs);
+    this.config.locations$.subscribe(locs => {
+      console.log('Locations received:', locs);
+      this.locations = locs;
+    });
     this.config.costCenters$.subscribe(() => this.updateCostCenters());
-    this.config.packages$.subscribe(pkgs => this.packages = pkgs);
+    this.config.packages$.subscribe(pkgs => {
+      console.log('Packages received:', pkgs);
+      this.packages = pkgs;
+    });
 
     // Watch location changes
     this.form.get('location')?.valueChanges.subscribe(location => {
