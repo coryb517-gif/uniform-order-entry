@@ -39,7 +39,7 @@ export class AdminComponent implements OnInit {
     private auth: AuthService,
     private config: ConfigService,
     private order: OrderService,
-    private export: OrderExportService
+    private exportService: OrderExportService
   ) {
     this.passwordForm = this.fb.group({
       password: ['', Validators.required]
@@ -135,6 +135,6 @@ export class AdminComponent implements OnInit {
   }
 
   exportAllOrders(): void {
-    this.export.exportToXlsx(this.orders, 'PW_All_Orders');
+    this.exportService.exportToXlsx(this.orders, 'PW_All_Orders');
   }
 }

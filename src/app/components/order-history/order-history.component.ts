@@ -17,7 +17,7 @@ export class OrderHistoryComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private order: OrderService,
-    private export: OrderExportService
+    private exportService: OrderExportService
   ) {
     this.filterForm = this.fb.group({
       from: [''],
@@ -57,6 +57,6 @@ export class OrderHistoryComponent implements OnInit {
   }
 
   exportOrders(): void {
-    this.export.exportToXlsx(this.filteredOrders, 'PW_Order_History');
+    this.exportService.exportToXlsx(this.filteredOrders, 'PW_Order_History');
   }
 }

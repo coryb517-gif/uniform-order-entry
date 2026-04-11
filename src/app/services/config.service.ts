@@ -8,7 +8,7 @@ import { DEFAULT_LOCATIONS, DEFAULT_COST_CENTERS, DEFAULT_PACKAGES } from '../mo
   providedIn: 'root'
 })
 export class ConfigService {
-  private config: Config;
+  private config!: Config;
   private locationsSubj = new BehaviorSubject<string[]>([]);
   private costCentersSubj = new BehaviorSubject<{ [key: string]: string[] }>({});
   private packagesSubj = new BehaviorSubject<Package[]>([]);
