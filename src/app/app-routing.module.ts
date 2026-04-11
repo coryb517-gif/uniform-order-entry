@@ -13,7 +13,7 @@ const routes: Routes = [
   { path: 'review', component: OrderReviewComponent },
   { path: 'confirmed/:id', component: OrderConfirmedComponent },
   { path: 'history', component: OrderHistoryComponent },
-  { path: 'admin', component: AdminComponent, canActivate: [AdminGuard] },
+  { path: 'admin', component: AdminComponent },
   { path: '**', redirectTo: 'entry' }
 ];
 
