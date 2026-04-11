@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // Dev password — change this in environment.prod.ts before deploying
+  adminPassword: '1893'
 };
 
 /*

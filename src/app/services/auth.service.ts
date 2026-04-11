@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ADMIN_PASSWORD } from '../models/constants';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +12,7 @@ export class AuthService {
   constructor() { }
 
   checkAdminPassword(password: string): boolean {
-    const isCorrect = password === ADMIN_PASSWORD;
+    const isCorrect = password === environment.adminPassword;
     if (isCorrect) {
       this.adminUnlockedSubj.next(true);
     }

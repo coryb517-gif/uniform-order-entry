@@ -48,26 +48,19 @@ export class OrderEntryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('OrderEntryComponent ngOnInit starting');
-
     this.config.locations$.subscribe(locs => {
-      console.log('Locations subscription received:', locs);
       this.locations = locs;
     });
 
-    this.config.costCenters$.subscribe(ccs => {
-      console.log('CostCenters subscription received:', ccs);
+    this.config.costCenters$.subscribe(() => {
       this.updateCostCenters();
     });
 
     this.config.packages$.subscribe(pkgs => {
-      console.log('Packages subscription received:', pkgs);
       this.packages = pkgs;
     });
 
-    // Watch location changes - CRITICAL: must trigger updateCostCenters
     this.form.get('location')?.valueChanges.subscribe(location => {
-      console.log('Location changed to:', location);
       this.form.get('costCenter')?.reset();
       this.updateCostCenters();
       if (location) {
@@ -77,12 +70,9 @@ export class OrderEntryComponent implements OnInit {
       }
     });
 
-    // Watch package changes - CRITICAL: must show garment sizing
     this.form.get('selectedPackage')?.valueChanges.subscribe(pkgName => {
-      console.log('Package changed to:', pkgName);
       if (pkgName) {
         this.currentPackage = this.config.getPackageByName(pkgName);
-        console.log('Current package set to:', this.currentPackage);
         this.updateSizeControls();
       } else {
         this.currentPackage = null;
@@ -92,25 +82,19 @@ export class OrderEntryComponent implements OnInit {
 
   private updateCostCenters(): void {
     const location = this.form.get('location')?.value;
-    console.log('updateCostCenters() called with location:', location);
     if (location) {
       this.costCenters = this.config.getCostCentersForLocation(location);
-      console.log('Cost centers for', location, ':', this.costCenters);
     } else {
       this.costCenters = [];
     }
   }
 
   private updateSizeControls(): void {
-    console.log('updateSizeControls() called, currentPackage:', this.currentPackage);
-
     if (!this.currentPackage) {
-      console.log('No currentPackage, skipping size controls');
       this.form.setControl('itemSizes', this.fb.group({}));
       return;
     }
 
-    console.log('Adding size controls for items:', this.currentPackage.items);
     const controls: { [key: string]: any } = {};
     for (const item of this.currentPackage.items) {
       controls[item.code] = this.fb.group({

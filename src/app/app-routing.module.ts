@@ -5,6 +5,7 @@ import { OrderReviewComponent } from './components/order-review/order-review.com
 import { OrderConfirmedComponent } from './components/order-confirmed/order-confirmed.component';
 import { OrderHistoryComponent } from './components/order-history/order-history.component';
 import { AdminComponent } from './components/admin/admin.component';
+import { AdminGuard } from './guards/admin.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'entry', pathMatch: 'full' },
@@ -12,7 +13,7 @@ const routes: Routes = [
   { path: 'review', component: OrderReviewComponent },
   { path: 'confirmed/:id', component: OrderConfirmedComponent },
   { path: 'history', component: OrderHistoryComponent },
-  { path: 'admin', component: AdminComponent },
+  { path: 'admin', component: AdminComponent, canActivate: [AdminGuard] },
   { path: '**', redirectTo: 'entry' }
 ];
 

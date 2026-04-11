@@ -25,25 +25,18 @@ export class ConfigService {
     const saved = this.storage.getConfig();
     if (saved && saved.locations && saved.costCenters && saved.packages) {
       this.config = saved;
-      console.log('Loaded config from storage:', this.config);
     } else {
       this.config = {
         locations: DEFAULT_LOCATIONS,
         costCenters: DEFAULT_COST_CENTERS,
         packages: DEFAULT_PACKAGES
       };
-      console.log('No saved config, using defaults:', this.config);
       this.saveConfig();
     }
     this.updateSubjects();
   }
 
   private updateSubjects(): void {
-    console.log('Updating subjects with:', {
-      locations: this.config.locations?.length,
-      costCenters: Object.keys(this.config.costCenters).length,
-      packages: this.config.packages?.length
-    });
     this.locationsSubj.next(this.config.locations);
     this.costCentersSubj.next(this.config.costCenters);
     this.packagesSubj.next(this.config.packages);
@@ -115,9 +108,7 @@ export class ConfigService {
   }
 
   getCostCentersForLocation(location: string): string[] {
-    const cc = this.config.costCenters[location] || [];
-    console.log('getCostCentersForLocation(' + location + '):', cc);
-    return cc;
+    return this.config.costCenters[location] || [];
   }
 
   getPackages(): Package[] {
@@ -125,8 +116,6 @@ export class ConfigService {
   }
 
   getPackageByName(name: string): Package | undefined {
-    const pkg = this.config.packages.find(p => p.name === name);
-    console.log('getPackageByName(' + name + '):', pkg);
-    return pkg;
+    return this.config.packages.find(p => p.name === name);
   }
 }

@@ -120,9 +120,6 @@ export const SHIRT_SIZES = ['XS', 'SM', 'MD', 'LG', 'XL', '2XL', '3XL', '4XL', '
 export const LENGTHS = ['Regular', 'Tall'];
 export const COVERALL_SIZES = Array.from({ length: 12 }, (_, i) => String(36 + i * 2));
 
-// Admin
-export const ADMIN_PASSWORD = '1893';
-
 // Storage keys
 export const STORAGE_KEYS = {
   orders: 'pw-orders',
