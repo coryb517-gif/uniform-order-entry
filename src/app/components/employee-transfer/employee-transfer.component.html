@@ -1,0 +1,117 @@
+<div class="card" [formGroup]="form">
+
+  <h2 class="card-title">Employee Transfer</h2>
+  <p class="card-sub">Move an employee from one customer / department to another in G-Trak.</p>
+
+  <!-- Connection settings (collapsible) -->
+  <div class="conn-toggle" (click)="showConn = !showConn">
+    <span class="conn-label">G-Trak Connection</span>
+    <span class="conn-chevron" [class.open]="showConn">&#8250;</span>
+  </div>
+
+  <div class="conn-body" [class.visible]="showConn">
+    <div class="row-3">
+      <div class="field">
+        <label>Username *</label>
+        <input formControlName="user" class="input" [class.invalid]="err('user')" placeholder="G-Trak user" />
+        <span class="field-err" *ngIf="err('user')">Required</span>
+      </div>
+      <div class="field">
+        <label>Password *</label>
+        <input type="password" formControlName="password" class="input" [class.invalid]="err('password')" placeholder="Password" />
+        <span class="field-err" *ngIf="err('password')">Required</span>
+      </div>
+      <div class="field">
+        <label>Database *</label>
+        <input formControlName="dbName" class="input" [class.invalid]="err('dbName')" placeholder="DB name" />
+        <span class="field-err" *ngIf="err('dbName')">Required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- From / To panels -->
+  <div class="transfer-grid">
+
+    <!-- FROM -->
+    <div class="panel panel--from">
+      <div class="panel-header">
+        <span class="panel-icon">&#128100;</span>
+        <span class="panel-title">From Employee</span>
+      </div>
+
+      <div class="field">
+        <label>Customer Code *</label>
+        <input formControlName="oldCust" class="input" [class.invalid]="err('oldCust')" placeholder="e.g. CUST01" />
+        <span class="field-err" *ngIf="err('oldCust')">Required</span>
+      </div>
+      <div class="field">
+        <label>Department Code *</label>
+        <input formControlName="oldDept" class="input" [class.invalid]="err('oldDept')" placeholder="e.g. DEPT01" />
+        <span class="field-err" *ngIf="err('oldDept')">Required</span>
+      </div>
+      <div class="field">
+        <label>Employee Code *</label>
+        <input formControlName="oldEmp" class="input" [class.invalid]="err('oldEmp')" placeholder="e.g. EMP001" />
+        <span class="field-err" *ngIf="err('oldEmp')">Required</span>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+
+    <!-- TO -->
+    <div class="panel panel--to">
+      <div class="panel-header">
+        <span class="panel-icon">&#128100;</span>
+        <span class="panel-title">To Employee</span>
+      </div>
+
+      <div class="field">
+        <label>Customer Code *</label>
+        <input formControlName="newCust" class="input" [class.invalid]="err('newCust')" placeholder="e.g. CUST02" />
+        <span class="field-err" *ngIf="err('newCust')">Required</span>
+      </div>
+      <div class="field">
+        <label>Department Code *</label>
+        <input formControlName="newDept" class="input" [class.invalid]="err('newDept')" placeholder="e.g. DEPT02" />
+        <span class="field-err" *ngIf="err('newDept')">Required</span>
+      </div>
+      <div class="field">
+        <label>Employee Code *</label>
+        <input formControlName="newEmp" class="input" [class.invalid]="err('newEmp')" placeholder="e.g. EMP002" />
+        <span class="field-err" *ngIf="err('newEmp')">Required</span>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>New Locker</label>
+          <input formControlName="newLocker" class="input" placeholder="Optional" />
+        </div>
+        <div class="field">
+          <label>New Stop</label>
+          <input formControlName="newStop" class="input" placeholder="Optional" />
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /transfer-grid -->
+
+  <!-- Result banner -->
+  <div *ngIf="status === 'success'" class="banner banner--success">
+    <span class="banner-icon">&#10003;</span> {{ resultMsg }}
+    <button class="banner-reset" (click)="reset()">New Transfer</button>
+  </div>
+
+  <div *ngIf="status === 'error'" class="banner banner--error">
+    <span class="banner-icon">&#9888;</span> {{ resultMsg }}
+    <button class="banner-reset" (click)="status = 'idle'">Dismiss</button>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions" *ngIf="status !== 'success'">
+    <button class="primary-btn" (click)="submit()" [disabled]="submitting">
+      <span *ngIf="!submitting">Transfer Employee</span>
+      <span *ngIf="submitting" class="spinner"></span>
+    </button>
+  </div>
+
+</div>

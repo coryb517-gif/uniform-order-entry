@@ -30,6 +30,8 @@ export class AppComponent implements OnInit {
       this.currentView = 'admin';
     } else if (route.startsWith('history')) {
       this.currentView = 'history';
+    } else if (route.startsWith('transfer')) {
+      this.currentView = 'transfer';
     } else {
       this.currentView = 'entry';
     }
