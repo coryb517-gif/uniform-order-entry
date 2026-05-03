@@ -5,6 +5,7 @@ import { ConfigService } from '../../services/config.service';
 import { OrderService } from '../../services/order.service';
 import { OrderExportService } from '../../services/order-export.service';
 import { Package } from '../../models/config.model';
+import { OrderItem } from '../../models/order.model';
 
 @Component({
   selector: 'app-admin',
@@ -22,6 +23,8 @@ export class AdminComponent implements OnInit {
   editPackageIdx: number | null = null;
   editPackage: Package | null = null;
   editPackageForm!: FormGroup;
+  newItem: Partial<OrderItem> = { code: '', desc: '', qty: 1, sizeType: 'shirt' };
+  sizeTypes: Array<'pant' | 'shirt' | 'jacket' | 'coverall'> = ['pant', 'shirt', 'jacket', 'coverall'];
 
   // Locations tab
   locations: string[] = [];
@@ -85,6 +88,13 @@ export class AdminComponent implements OnInit {
   addPackage(): void {
     this.editPackageIdx = null;
     this.editPackage = { name: '', items: [] };
+    this.resetNewItem();
+  }
+
+  editPackageStart(idx: number, pkg: Package): void {
+    this.editPackageIdx = idx;
+    this.editPackage = { name: pkg.name, items: [...pkg.items.map(i => ({ ...i }))] };
+    this.resetNewItem();
   }
 
   savePackage(): void {
@@ -96,6 +106,23 @@ export class AdminComponent implements OnInit {
 
   removePackage(idx: number): void {
     this.config.removePackage(idx);
+  }
+
+  addItemToPackage(): void {
+    if (!this.editPackage) return;
+    const { code, desc, qty, sizeType } = this.newItem;
+    if (!code?.trim() || !desc?.trim() || !qty || !sizeType) return;
+    this.editPackage.items.push({ code: code.trim(), desc: desc.trim(), qty, sizeType });
+    this.resetNewItem();
+  }
+
+  removeItemFromPackage(idx: number): void {
+    if (!this.editPackage) return;
+    this.editPackage.items.splice(idx, 1);
+  }
+
+  resetNewItem(): void {
+    this.newItem = { code: '', desc: '', qty: 1, sizeType: 'shirt' };
   }
 
   // Locations

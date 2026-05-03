@@ -41,7 +41,7 @@
           <strong>{{ pkg.name }}</strong>
           <span class="item-count">{{ pkg.items.length }} items</span>
         </div>
-        <button (click)="editPackageIdx = i; editPackage = pkg" class="link-btn">Edit</button>
+        <button (click)="editPackageStart(i, pkg)" class="link-btn">Edit</button>
         <button (click)="removePackage(i)" class="danger-btn">Remove</button>
       </div>
     </div>
@@ -52,7 +52,39 @@
         <input type="text" [(ngModel)]="editPackage.name" class="input"/>
       </div>
       <h4>Items</h4>
-      <div class="edit-actions">
+
+      <!-- Existing items -->
+      <div *ngIf="editPackage.items.length === 0" style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">No items yet — add one below.</div>
+      <div *ngFor="let item of editPackage.items; let j = index" class="admin-list-item" style="flex-wrap: wrap; gap: 6px;">
+        <span style="flex: 1; font-size: 13px;"><strong>{{ item.code }}</strong> — {{ item.desc }}</span>
+        <span style="font-size: 12px; color: #64748b;">Qty: {{ item.qty }} | {{ item.sizeType }}</span>
+        <button (click)="removeItemFromPackage(j)" class="danger-btn">✕</button>
+      </div>
+
+      <!-- Add new item row -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: flex-end;">
+        <div class="field" style="margin: 0; flex: 1; min-width: 100px;">
+          <label style="font-size: 12px;">Code</label>
+          <input type="text" [(ngModel)]="newItem.code" class="input" placeholder="e.g. PT20EN" />
+        </div>
+        <div class="field" style="margin: 0; flex: 2; min-width: 150px;">
+          <label style="font-size: 12px;">Description</label>
+          <input type="text" [(ngModel)]="newItem.desc" class="input" placeholder="e.g. Pant Blend Envis" />
+        </div>
+        <div class="field" style="margin: 0; width: 70px;">
+          <label style="font-size: 12px;">Qty</label>
+          <input type="number" [(ngModel)]="newItem.qty" class="input" min="1" />
+        </div>
+        <div class="field" style="margin: 0; min-width: 120px;">
+          <label style="font-size: 12px;">Size Type</label>
+          <select [(ngModel)]="newItem.sizeType" class="select">
+            <option *ngFor="let st of sizeTypes" [value]="st">{{ st }}</option>
+          </select>
+        </div>
+        <button (click)="addItemToPackage()" class="primary-btn" style="height: 38px;">+ Add Item</button>
+      </div>
+
+      <div class="edit-actions" style="margin-top: 16px;">
         <button (click)="savePackage()" class="primary-btn">Save Package</button>
         <button (click)="editPackage = null; editPackageIdx = null" class="secondary-btn">Cancel</button>
       </div>
